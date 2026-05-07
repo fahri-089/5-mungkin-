@@ -1,0 +1,286 @@
+/* Definisi Variabel Warna Tropical Escape */
+:root {
+    --tropical-cyan: #00CED1;    /* Warna Utama (Laut) */
+    --sunset-orange: #FF8C00;   /* Warna Aksen (Tombol/Hover) */
+    --sand-white: #FDFDF5;      /* Latar Belakang Lembut */
+    --deep-navy: #2C3E50;       /* Warna Teks */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--sand-white);
+    color: var(--deep-navy);
+    scroll-behavior: smooth;
+}
+
+/* Navbar Customization */
+.navbar {
+    border-bottom: 3px solid var(--tropical-cyan);
+}
+
+.navbar-brand {
+    color: var(--tropical-cyan) !important;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+/* Warna Link Navigasi */
+.nav-link {
+    color: var(--deep-navy) !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--tropical-cyan) !important;
+}
+
+/* Gaya khusus untuk menu yang Aktif */
+.nav-link.active {
+    color: var(--sunset-orange) !important;
+    position: relative;
+}
+
+/* Garis bawah tipis untuk link yang aktif */
+.nav-link.active::after {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 2px;
+    background: var(--sunset-orange);
+    margin: auto;
+}
+
+/* Styling untuk icon navbar */
+.nav-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-icon:hover {
+    transform: scale(1.15);
+    color: var(--tropical-cyan);
+}
+
+
+/* Tambahkan animasi lembut pada ikon agar terlihat seperti ombak */
+.custom-list i {
+    animation: waveEffect 2s infinite ease-in-out;
+}
+
+@keyframes waveEffect {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+/* Card Overlay Styles */
+/* Container Kartu */
+.card-overlay {
+    height: 400px; /* Sedikit lebih tinggi agar proporsional */
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.card-overlay:hover {
+    transform: translateY(-10px); /* Efek melayang ke atas */
+    box-shadow: 0 15px 30px rgba(0, 206, 209, 0.2); /* Shadow berwarna Cyan */
+}
+
+/* Overlay Gradasi */
+.card-overlay-content {
+    /* Menggunakan gradasi dari Deep Navy ke Transparan */
+    background: linear-gradient(to top, rgba(44, 62, 80, 0.9) 0%, rgba(44, 62, 80, 0.4) 60%, transparent 100%);
+    border-radius: 0 0 16px 16px;
+    z-index: 2;
+}
+
+.card-overlay-content .card-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--tropical-cyan); /* Judul menggunakan warna Cyan agar menonjol */
+}
+
+/* Tombol Tropical di dalam Kartu */
+.card-overlay .btn-tropical {
+    background-color: var(--sunset-orange);
+    border: none;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-overlay .btn-tropical:hover {
+    background-color: var(--tropical-cyan);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 206, 209, 0.3);
+}
+
+/* Memastikan gambar tetap di belakang */
+.card-img-overlay-bg {
+    z-index: 1;
+    transition: transform 0.5s ease;
+}
+
+.card-overlay:hover .card-img-overlay-bg {
+    transform: scale(1.1); /* Efek zoom tipis pada gambar saat hover */
+}
+
+/* banner */
+.banner {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Penting agar video tetap di dalam banner */
+    background-color: var(--deep-navy); /* Fallback warna jika video gagal muat */
+}
+
+.video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Video akan menutupi seluruh area tanpa gepeng */
+    z-index: 1;
+}
+
+/* Membuat lapisan gelap/overlay di atas video agar teks terbaca */
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(0, 206, 209, 0.3));
+    z-index: 1;
+}
+
+.banner h2 {
+    font-weight: 700;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.banner h2 span {
+    color: var(--tropical-cyan);
+}
+
+.btn-tropical {
+    background-color: var(--sunset-orange);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-tropical:hover {
+    background-color: #e67e00;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+    color: white;
+}
+
+/* Styling untuk Header Seksi */
+#eksplor h2 {
+    color: var(--deep-navy);
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* Menambahkan garis aksen di bawah judul */
+#eksplor h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--tropical-cyan);
+    border-radius: 10px;
+}
+
+#eksplor p {
+    color: #6c757d; /* Abu-abu muted yang netral */
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* Container Media Sosial & Subscribe */
+.footer {
+    background-color: var(--deep-navy);
+    border-top: 5px solid var(--tropical-cyan);
+}
+
+.social-icon {
+    font-size: 2rem;
+    color: var(--sand-white);
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--tropical-cyan);
+    transform: translateY(-5px);
+}
+
+/* Form Subscribe */
+.footer .form-control {
+    border-radius: 25px 0 0 25px;
+    border: none;
+    padding: 12px 20px;
+}
+
+.footer .btn-warning {
+    background-color: var(--sunset-orange);
+    border: none;
+    border-radius: 0 25px 25px 0;
+    padding: 0 25px;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.footer .btn-warning:hover {
+    background-color: #e67e00;
+    color: white;
+}
+
+/* Bagian Footer Bawah */
+footer.bg-dark {
+    background-color: #1a252f !important; /* Navy yang lebih gelap sedikit dari deep-navy */
+    padding-top: 50px;
+}
+
+.text-nav-bawah {
+    color: var(--sand-white);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.text-nav-bawah:hover {
+    color: var(--tropical-cyan);
+}
+
+.text-kontak {
+    list-style: none;
+    padding: 0;
+    color: #bdc3c7; /* Abu-abu terang agar nyaman dibaca */
+    font-size: 0.9rem;
+}
+
+.text-kontak i {
+    color: var(--tropical-cyan); /* Icon kontak menggunakan warna Cyan */
+}
